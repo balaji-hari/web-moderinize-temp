@@ -9,7 +9,7 @@ Migrate authentication and authorization from the legacy stack to the target sta
 
 Read `./migration.md`, `./analysis/inventory.md`, `./analysis/risks.md`, `./plan.md`. If any missing, tell the user which command to run and stop.
 
-Confirm `./modernized/` (or the path in `migration.md` §8) exists. If not → run `/web-modernize:scaffold` first.
+Confirm `./modernized/` (or the path in `migration.md` §8) exists. If not → run `/web-modernize-temp:scaffold` first.
 
 ## Step 1 — Plan
 
@@ -61,4 +61,4 @@ Use Edit to check the "Authentication migrated" row in Phase 1.
 
 ## Step 7 — Report
 
-Print files created, the role-mapping summary, the open items still awaiting team decisions, and the next recommended command (`/web-modernize:migrate-db` if not already done, then `/web-modernize:migrate-page` for the login route to test end-to-end).
+Print files created, the role-mapping summary, the open items still awaiting team decisions, and the next recommended command (`/web-modernize-temp:migrate-db` if not already done, then `/web-modernize-temp:migrate-page` for the login route to test end-to-end).

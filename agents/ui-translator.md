@@ -1,6 +1,6 @@
 ---
 name: ui-translator
-description: Translates a single legacy page or shared component to an idiomatic component in the target UI framework (React / Angular / Vue / Svelte / etc.). Use PROACTIVELY when a /web-modernize:migrate-page or /web-modernize:migrate-component command is in flight. Returns the new component file plus a parity note covering source mapping, deliberate deviations, and follow-ups.
+description: Translates a single legacy page or shared component to an idiomatic component in the target UI framework (React / Angular / Vue / Svelte / etc.). Use PROACTIVELY when a /web-modernize-temp:migrate-page or /web-modernize-temp:migrate-component command is in flight. Returns the new component file plus a parity note covering source mapping, deliberate deviations, and follow-ups.
 tools: Read, Grep, Glob, Write, Edit
 ---
 
@@ -43,7 +43,7 @@ Write the component the way a senior engineer who only had the *specification* (
 
 9. **Data access.** If this component fetches data, call the corresponding API route — either the migrated handler under `modernized/api/` (if it exists) or the legacy endpoint through the dev proxy. Don't hand-roll fetch logic; use the team's chosen pattern (TanStack Query, RTK Query, Angular HttpClient, etc.) declared in §3.
 
-10. **Auth.** Read role requirements from `migration.md` §5 and the legacy file's auth gates. Use the auth primitive established by `/web-modernize:migrate-auth` (a `<ProtectedRoute>`, an `AuthGuard`, a `@PreAuthorize`-equivalent — whichever the target stack uses).
+10. **Auth.** Read role requirements from `migration.md` §5 and the legacy file's auth gates. Use the auth primitive established by `/web-modernize-temp:migrate-auth` (a `<ProtectedRoute>`, an `AuthGuard`, a `@PreAuthorize`-equivalent — whichever the target stack uses).
 
 ## Output
 

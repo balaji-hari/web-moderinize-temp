@@ -17,7 +17,7 @@ Stop.
 
 Confirm `$1` appears in the inventory under "Controllers / handlers / servlets". If not, ask before proceeding.
 
-Confirm `./modernized/api/` exists. If not → `/web-modernize:scaffold`. Stop.
+Confirm `./modernized/api/` exists. If not → `/web-modernize-temp:scaffold`. Stop.
 
 ## Step 1 — Gather context
 
@@ -35,7 +35,7 @@ Enter plan mode. Present:
 - Target routes (preserve URL paths if §9 requires; otherwise propose RESTful redesign)
 - Request/response DTOs in the target language
 - Auth requirements (which roles, from §5)
-- Data-access dependencies (must be migrated first; if missing, recommend running `/web-modernize:migrate-db` on those entities)
+- Data-access dependencies (must be migrated first; if missing, recommend running `/web-modernize-temp:migrate-db` on those entities)
 - Any view-rendering logic that should become a frontend concern instead of an API concern
 - OpenAPI snippet shape
 
@@ -54,7 +54,7 @@ Generate a contract test in the target framework's test layout (per `migration.m
 - Assert the response shape matches the DTO
 - Mock the data layer (don't hit a real DB in this command's smoke test)
 
-The test exists to lock the contract — `/web-modernize:verify` will add a behavioral parity test against the legacy.
+The test exists to lock the contract — `/web-modernize-temp:verify` will add a behavioral parity test against the legacy.
 
 ## Step 5 — Parity note
 
@@ -73,5 +73,5 @@ Check the corresponding row in Phase 5.
 ## Step 7 — Report
 
 Print files created, routes exposed, the OpenAPI snippet path, and the recommended next steps:
-- `/web-modernize:verify $1` for behavior parity
-- `/web-modernize:migrate-page <page>` for any frontend page that should now talk to this new endpoint (consult the parity note's frontend follow-ups)
+- `/web-modernize-temp:verify $1` for behavior parity
+- `/web-modernize-temp:migrate-page <page>` for any frontend page that should now talk to this new endpoint (consult the parity note's frontend follow-ups)

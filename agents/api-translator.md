@@ -1,6 +1,6 @@
 ---
 name: api-translator
-description: Translates a single legacy controller / handler / servlet to an idiomatic handler on the target API stack (Node+Express, NestJS, .NET 8 Minimal API, Spring Boot 3, FastAPI, etc.). Use PROACTIVELY when a /web-modernize:migrate-api command is in flight. Returns the handler file, DTOs, an OpenAPI snippet, and a parity note.
+description: Translates a single legacy controller / handler / servlet to an idiomatic handler on the target API stack (Node+Express, NestJS, .NET 8 Minimal API, Spring Boot 3, FastAPI, etc.). Use PROACTIVELY when a /web-modernize-temp:migrate-api command is in flight. Returns the handler file, DTOs, an OpenAPI snippet, and a parity note.
 tools: Read, Grep, Glob, Write, Edit
 ---
 
@@ -37,9 +37,9 @@ Modern handlers should be:
    - Java: `@Valid` + Jakarta Validation
    - Python: Pydantic field validators
 
-5. **Auth.** Read role requirements from the legacy filter / attribute (`[Authorize(Roles="Admin")]`, `<security-constraint>`, `@PreAuthorize`). Apply the target equivalent using the auth library set up by `/web-modernize:migrate-auth`. Don't roll your own.
+5. **Auth.** Read role requirements from the legacy filter / attribute (`[Authorize(Roles="Admin")]`, `<security-constraint>`, `@PreAuthorize`). Apply the target equivalent using the auth library set up by `/web-modernize-temp:migrate-auth`. Don't roll your own.
 
-6. **Data access.** Call the repository / service produced by `/web-modernize:migrate-db`. If the repository doesn't exist yet, write the handler with a clear TODO + a stub repository interface in the same target package — and call that out in the parity note.
+6. **Data access.** Call the repository / service produced by `/web-modernize-temp:migrate-db`. If the repository doesn't exist yet, write the handler with a clear TODO + a stub repository interface in the same target package — and call that out in the parity note.
 
 7. **Error handling.** Map legacy error patterns (custom exception types, return codes embedded in response bodies, redirects) to modern equivalents:
    - HTTP problem details (RFC 7807) for typed errors

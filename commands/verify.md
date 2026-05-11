@@ -15,7 +15,7 @@ Determine the unit to verify:
 
 The unit must appear as checked in `plan.md` — meaning a `migrate-*` command has been run for it. If not, refuse:
 
-> "`<unit>` is not yet marked as migrated in plan.md. Run the appropriate `/web-modernize:migrate-*` command first."
+> "`<unit>` is not yet marked as migrated in plan.md. Run the appropriate `/web-modernize-temp:migrate-*` command first."
 
 ## Step 1 — Locate legacy & modern artifacts
 
@@ -42,7 +42,7 @@ Execute the test runner against the new test file. Use the command appropriate f
 | JUnit 5 | `cd modernized/api && mvn test -Dtest='Parity<Unit>Tests'` |
 | pytest | `cd modernized/api && pytest test/parity/test_<unit>.py` |
 
-Show output. If any test fails, show the specific failure and stop — do NOT auto-fix from this command (the team or `/web-modernize:migrate-page` should diagnose).
+Show output. If any test fails, show the specific failure and stop — do NOT auto-fix from this command (the team or `/web-modernize-temp:migrate-page` should diagnose).
 
 ## Step 4 — End-to-end parity (optional, `--with-e2e`)
 
@@ -66,4 +66,4 @@ Write `analysis/verification/<unit>.md`:
 
 ## Step 6 — Report
 
-Print: path to the verification report, summary line (e.g., "12/12 parity tests passed; 2 behaviors require SME review"). Suggest next step: `/web-modernize:status` or the next migration.
+Print: path to the verification report, summary line (e.g., "12/12 parity tests passed; 2 behaviors require SME review"). Suggest next step: `/web-modernize-temp:status` or the next migration.

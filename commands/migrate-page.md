@@ -11,7 +11,7 @@ Read `./migration.md`, `./analysis/inventory.md`, `./plan.md`. If any missing, t
 
 Confirm `$1` exists in the legacy tree and appears as an unchecked row in `plan.md`. If not in the plan, ask whether to add it. If already checked, ask whether to re-migrate (and back up the existing modernized file to `<file>.bak`).
 
-Confirm `migration.md` §2 source framework is concretely set (not `auto-detect`). If not → run `/web-modernize:analyze`. Stop.
+Confirm `migration.md` §2 source framework is concretely set (not `auto-detect`). If not → run `/web-modernize-temp:analyze`. Stop.
 
 ## Step 1 — Gather context
 
@@ -22,7 +22,7 @@ Read:
 - Every partial / user-control / tag file referenced (sub-views)
 - The relevant entries in `analysis/risks.md`
 
-If any referenced partial hasn't been migrated yet AND is referenced by 2+ pages, recommend running `/web-modernize:migrate-component` on it first. The team may still proceed in-place, but flag it.
+If any referenced partial hasn't been migrated yet AND is referenced by 2+ pages, recommend running `/web-modernize-temp:migrate-component` on it first. The team may still proceed in-place, but flag it.
 
 ## Step 2 — Plan the translation
 
@@ -79,4 +79,4 @@ Print:
 - Files created (target component + parity note)
 - Behaviors preserved (count) and deliberate deviations (count)
 - Follow-ups recorded
-- Suggested next step: `/web-modernize:verify $1` to confirm behavioral parity, then `/web-modernize:status` to see what's next
+- Suggested next step: `/web-modernize-temp:verify $1` to confirm behavioral parity, then `/web-modernize-temp:status` to see what's next

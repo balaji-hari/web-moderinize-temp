@@ -7,8 +7,8 @@ Produce `./plan.md` from `migration.md` + the analysis artifacts. The plan is th
 
 ## Step 0 — Prerequisites
 
-Read `./migration.md`. If missing → tell user to run `/web-modernize:init`. Stop.
-Read `./analysis/inventory.md` and `./analysis/risks.md`. If either missing → tell user to run `/web-modernize:analyze`. Stop.
+Read `./migration.md`. If missing → tell user to run `/web-modernize-temp:init`. Stop.
+Read `./analysis/inventory.md` and `./analysis/risks.md`. If either missing → tell user to run `/web-modernize-temp:analyze`. Stop.
 
 If `./plan.md` already exists:
 - Without `--refresh`: tell the user the plan already exists and ask whether to `--refresh` (preserves checked rows) or back up and regenerate. Stop unless they confirm.
@@ -57,4 +57,4 @@ Wait for explicit approval. Only after approval, write the file with the Write t
 Print:
 - Path to the generated plan
 - Reminder: `plan.md` is your source of truth; every `migrate-*` command checks off its row on success
-- Next step: `/web-modernize:scaffold`
+- Next step: `/web-modernize-temp:scaffold`

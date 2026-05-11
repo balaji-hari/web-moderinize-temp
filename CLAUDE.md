@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A **Claude Code plugin**, not an application. The plugin is named `web-modernize` and is distributed via a GitHub marketplace to Cognizant internal teams. It orchestrates the migration of legacy web applications (any framework) to modern frontends (React/Angular/Vue) and optionally modern APIs.
+A **Claude Code plugin**, not an application. The plugin is named `web-modernize-temp` and is distributed via a GitHub marketplace to Cognizant internal teams. It orchestrates the migration of legacy web applications (any framework) to modern frontends (React/Angular/Vue) and optionally modern APIs.
 
 There is no build step. The plugin consists of markdown command files, markdown subagent files, JSON manifests, and markdown templates. Installation = `git clone` (by Claude Code's plugin manager). Editing = changing the markdown/JSON in place.
 
@@ -21,7 +21,7 @@ Because the artifacts are markdown + JSON, "build" reduces to manifest validatio
   ```
   Grep -rn "github\|dev.azure" .claude-plugin/ README.md
   ```
-- **End-to-end dogfood test** (after pushing to the marketplace repo): in a separate Claude Code session on a sample legacy project, run `/plugin marketplace add <org>/web-modernize` → `/plugin install web-modernize@web-modernize` and walk the happy path: `init → analyze → plan → scaffold → migrate-page → verify → status`. The detailed verification checklist lives in the approved plan file under `C:\Users\466736\.claude\plans\`.
+- **End-to-end dogfood test** (after pushing to the marketplace repo): in a separate Claude Code session on a sample legacy project, run `/plugin marketplace add balaji-hari/web-moderinize-temp` → `/plugin install web-modernize-temp@web-modernize-temp` and walk the happy path: `init → analyze → plan → scaffold → migrate-page → verify → status`. The detailed verification checklist lives in the approved plan file under `C:\Users\466736\.claude\plans\`.
 
 No automated test framework — the plugin's correctness is judged by the behavior of Claude when invoking its commands against real legacy projects.
 
@@ -36,7 +36,7 @@ The plugin is a workflow orchestrator. It does not contain framework intelligenc
     │
     ▼
 [ commands/*.md ]        slash commands the user invokes directly
-    │                    (/web-modernize:init, :analyze, :plan, :scaffold, :migrate-*, :verify, :status)
+    │                    (/web-modernize-temp:init, :analyze, :plan, :scaffold, :migrate-*, :verify, :status)
     │  prose-invokes
     ▼
 [ agents/*.md ]          specialized subagents
@@ -52,7 +52,7 @@ Commands and agents communicate **only through files in the user's project**, no
 
 | File | Owner | Created by | Mutated by |
 |---|---|---|---|
-| `migration.md` | user | `/web-modernize:init` (copies template) | user (manually) |
+| `migration.md` | user | `/web-modernize-temp:init` (copies template) | user (manually) |
 | `analysis/inventory.md` | plugin | `/analyze` | `/analyze` |
 | `analysis/risks.md` | plugin | `/analyze` | `/analyze` |
 | `plan.md` | plugin | `/plan` | every `migrate-*` (checkboxes); `/plan --refresh` |
@@ -64,7 +64,7 @@ Commands and agents communicate **only through files in the user's project**, no
 
 Every command begins with prerequisite checks before doing any real work. The canonical list is in `templates/preamble.md`. When editing or adding a command:
 
-1. Always Read `./migration.md` first; refuse with a clear "run /web-modernize:init first" if missing.
+1. Always Read `./migration.md` first; refuse with a clear "run /web-modernize-temp:init first" if missing.
 2. Past-init commands additionally Read `./analysis/inventory.md`.
 3. Past-planning commands additionally Read `./plan.md`.
 4. `migrate-*` commands additionally confirm `./modernized/` exists.

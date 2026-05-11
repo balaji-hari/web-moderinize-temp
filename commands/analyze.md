@@ -3,13 +3,13 @@ description: Detect the source framework, inventory pages/controllers/data acces
 argument-hint: [source-root]
 ---
 
-Analyze the legacy codebase declared in `migration.md` and produce the inventory and risk artifacts that `/web-modernize:plan` will consume.
+Analyze the legacy codebase declared in `migration.md` and produce the inventory and risk artifacts that `/web-modernize-temp:plan` will consume.
 
 ## Step 0 — Prerequisites
 
 Read `./migration.md`. If missing:
 
-> "No `migration.md` found. Run `/web-modernize:init` first."
+> "No `migration.md` found. Run `/web-modernize-temp:init` first."
 
 Stop.
 
@@ -75,6 +75,6 @@ Print a compact summary:
 - Source framework (confirmed)
 - Counts: pages, controllers, partials, data-access files, identified risks
 - Top three risks by severity
-- Next step: `/web-modernize:plan`
+- Next step: `/web-modernize-temp:plan`
 
 Do NOT generate `plan.md` here — that's the next command's job.

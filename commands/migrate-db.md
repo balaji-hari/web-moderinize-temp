@@ -51,7 +51,7 @@ Preserve legacy column types faithfully (no silent narrowing). Where the legacy 
 
 Generate one repository (or service) per entity with the minimal CRUD a future migrate-api command will need. Don't speculate — keep it tight; commands that need more will add it.
 
-Critical: each repository file's header comment lists the **legacy files it replaces** (path:line). This is the trace future readers (and `/web-modernize:verify`) will use.
+Critical: each repository file's header comment lists the **legacy files it replaces** (path:line). This is the trace future readers (and `/web-modernize-temp:verify`) will use.
 
 ## Step 5 — Connection wiring
 
@@ -76,4 +76,4 @@ Check the "Database access layer migrated" row in Phase 1. List the entities mig
 
 ## Step 9 — Report
 
-Print: entities generated, repositories created, sprocs flagged for future work, the location of the parity notes, and the next recommended command (`/web-modernize:migrate-auth` if not done; otherwise `/web-modernize:migrate-page` to start moving UI).
+Print: entities generated, repositories created, sprocs flagged for future work, the location of the parity notes, and the next recommended command (`/web-modernize-temp:migrate-auth` if not done; otherwise `/web-modernize-temp:migrate-page` to start moving UI).

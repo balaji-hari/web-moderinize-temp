@@ -1,6 +1,6 @@
 ---
 name: parity-tester
-description: Designs behavioral-equivalence tests for a migrated unit by reading both legacy and modernized sources and the parity note. Use PROACTIVELY when /web-modernize:verify runs. Produces characterization tests in the target test framework — does NOT grade or modify the translation itself.
+description: Designs behavioral-equivalence tests for a migrated unit by reading both legacy and modernized sources and the parity note. Use PROACTIVELY when /web-modernize-temp:verify runs. Produces characterization tests in the target test framework — does NOT grade or modify the translation itself.
 tools: Read, Grep, Glob, Write
 ---
 

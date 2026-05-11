@@ -7,8 +7,8 @@ Bootstrap `./modernized/web/` and (if a target API is declared) `./modernized/ap
 
 ## Step 0 — Prerequisites
 
-Read `./migration.md`. If missing → tell user to run `/web-modernize:init`. Stop.
-Read `./plan.md`. If missing → tell user to run `/web-modernize:plan`. Stop.
+Read `./migration.md`. If missing → tell user to run `/web-modernize-temp:init`. Stop.
+Read `./plan.md`. If missing → tell user to run `/web-modernize-temp:plan`. Stop.
 
 Resolve the output location from `migration.md` §8 "Target output location" (default `./modernized/`).
 
@@ -71,4 +71,4 @@ Use the Edit tool to flip Phase 0 checkboxes in `plan.md` from `- [ ]` to `- [x]
 Print:
 - Paths created
 - Commands run and their results
-- Next step: `/web-modernize:migrate-db` (if DB layer needs migration) or `/web-modernize:migrate-auth`, then iterative page/component/API migrations
+- Next step: `/web-modernize-temp:migrate-db` (if DB layer needs migration) or `/web-modernize-temp:migrate-auth`, then iterative page/component/API migrations

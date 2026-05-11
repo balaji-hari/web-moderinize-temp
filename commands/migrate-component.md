@@ -5,7 +5,7 @@ argument-hint: <component-path>
 
 Translate a shared legacy component (`$1`) — typically a user control (`.ascx`), JSP tag file, layout fragment, partial view, or master page — into a reusable target component.
 
-Use this command BEFORE running `/web-modernize:migrate-page` on a page that consumes the component, so the page can reference an already-migrated child.
+Use this command BEFORE running `/web-modernize-temp:migrate-page` on a page that consumes the component, so the page can reference an already-migrated child.
 
 ## Step 0 — Prerequisites
 
@@ -49,4 +49,4 @@ Check the corresponding row in Phase 3 (or wherever it's listed).
 
 ## Step 6 — Report
 
-Print files created, the props contract, and any pages that should now be re-migrated because they consumed the legacy version. Suggest: `/web-modernize:migrate-page <page>` for the next consuming page.
+Print files created, the props contract, and any pages that should now be re-migrated because they consumed the legacy version. Suggest: `/web-modernize-temp:migrate-page <page>` for the next consuming page.

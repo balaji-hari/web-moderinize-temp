@@ -1,5 +1,5 @@
 {
-  "name": "web-modernize",
+  "name": "web-modernize-temp",
   "version": "0.1.0",
   "description": "Migrate legacy web apps (any framework) to modern frontends (React/Angular/Vue) and optional modern APIs. Config-driven, page-by-page workflow with strangler-fig output.",
   "author": {

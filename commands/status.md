@@ -9,7 +9,7 @@ Print a compact summary of migration progress. Read-only — never mutates files
 
 Read `./plan.md`. If missing:
 
-> "No `plan.md` found. Run `/web-modernize:plan` first."
+> "No `plan.md` found. Run `/web-modernize-temp:plan` first."
 
 Stop.
 
@@ -46,7 +46,7 @@ Phase 6  Cutover & cleanup       0/6
 
 Overall: 15/39 (38%)
 
-Next:    /web-modernize:migrate-page src/legacy/Contact.aspx
+Next:    /web-modernize-temp:migrate-page src/legacy/Contact.aspx
 Risks:   ⚠ Checkout.aspx (ViewState-heavy)
          ⚠ Reports.aspx (server controls without modern equivalents)
 

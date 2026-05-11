@@ -3,7 +3,7 @@ description: Drop the migration.md config template into the current repo so the 
 argument-hint: [--force]
 ---
 
-Initialize the `web-modernize` workflow in this repository.
+Initialize the `web-modernize-temp` workflow in this repository.
 
 ## Step 1 — Check for an existing config
 
@@ -37,9 +37,9 @@ Print a short next-steps block:
 
 > `migration.md` is ready. Fill it in (especially §2 source stack, §3 target stack, §8 strategy), then run:
 >
-> 1. `/web-modernize:analyze` — inventory the legacy code and detect/confirm the source framework
-> 2. `/web-modernize:plan` — generate the phased migration playbook
-> 3. `/web-modernize:scaffold` — bootstrap the target project(s) in `./modernized/`
-> 4. Iterate `/web-modernize:migrate-page`, `/web-modernize:migrate-api`, etc. until `plan.md` is fully checked.
+> 1. `/web-modernize-temp:analyze` — inventory the legacy code and detect/confirm the source framework
+> 2. `/web-modernize-temp:plan` — generate the phased migration playbook
+> 3. `/web-modernize-temp:scaffold` — bootstrap the target project(s) in `./modernized/`
+> 4. Iterate `/web-modernize-temp:migrate-page`, `/web-modernize-temp:migrate-api`, etc. until `plan.md` is fully checked.
 
 Do NOT proceed beyond writing the template — the user owns the config.

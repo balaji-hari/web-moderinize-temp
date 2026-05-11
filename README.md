@@ -1,4 +1,4 @@
-# web-modernize
+# web-modernize-temp
 
 A Claude Code plugin that migrates legacy web applications to modern frontends and APIs — one page at a time, driven by a config file and a generated playbook.
 
@@ -21,7 +21,7 @@ Don't use it for:
 
 ### How this differs from the official `code-modernization` plugin
 
-| | `code-modernization` (official) | `web-modernize` (this) |
+| | `code-modernization` (official) | `web-modernize-temp` (this) |
 |---|---|---|
 | Scope | Generic monoliths, COBOL, legacy Java/.NET | Web applications specifically |
 | Granularity | Phase-level (assess → reimagine → transform) | Page-level / controller-level / component-level |
@@ -37,34 +37,34 @@ You can use both. They're complementary.
 
 ```bash
 # 1. Add the marketplace (one-time, per user)
-/plugin marketplace add <org>/web-modernize
+/plugin marketplace add balaji-hari/web-moderinize-temp
 
 # 2. Install the plugin
-/plugin install web-modernize@web-modernize
+/plugin install web-modernize-temp@web-modernize-temp
 
 # 3. From your legacy project root
-/web-modernize:init
+/web-modernize-temp:init
 
 # 4. Edit the generated migration.md — fill in target stack, DB, auth, constraints
 #    (~10 minutes; takes longer the larger the team)
 
 # 5. Inventory the legacy code
-/web-modernize:analyze
+/web-modernize-temp:analyze
 
 # 6. Generate the migration playbook
-/web-modernize:plan
+/web-modernize-temp:plan
 
 # 7. Bootstrap the target project(s)
-/web-modernize:scaffold
+/web-modernize-temp:scaffold
 
 # 8. Handle cross-cutting concerns
-/web-modernize:migrate-auth
-/web-modernize:migrate-db
+/web-modernize-temp:migrate-auth
+/web-modernize-temp:migrate-db
 
 # 9. Iterate page-by-page (and controller-by-controller if you have an API target)
-/web-modernize:migrate-page src/legacy/About.aspx
-/web-modernize:verify src/legacy/About.aspx
-/web-modernize:status                          # check progress anytime
+/web-modernize-temp:migrate-page src/legacy/About.aspx
+/web-modernize-temp:verify src/legacy/About.aspx
+/web-modernize-temp:status                          # check progress anytime
 
 # 10. Repeat (9) until plan.md is fully checked
 ```
@@ -75,18 +75,18 @@ You can use both. They're complementary.
 
 ```mermaid
 flowchart TD
-    A[/web-modernize:init/] --> B[Edit migration.md by hand]
-    B --> C[/web-modernize:analyze/]
-    C --> D[/web-modernize:plan/]
-    D --> E[/web-modernize:scaffold/]
-    E --> F[/web-modernize:migrate-auth/]
-    E --> G[/web-modernize:migrate-db/]
+    A[/web-modernize-temp:init/] --> B[Edit migration.md by hand]
+    B --> C[/web-modernize-temp:analyze/]
+    C --> D[/web-modernize-temp:plan/]
+    D --> E[/web-modernize-temp:scaffold/]
+    E --> F[/web-modernize-temp:migrate-auth/]
+    E --> G[/web-modernize-temp:migrate-db/]
     F --> H[Loop]
     G --> H[Loop]
-    H --> I[/web-modernize:migrate-page/]
-    H --> J[/web-modernize:migrate-component/]
-    H --> K[/web-modernize:migrate-api/]
-    I --> L[/web-modernize:verify/]
+    H --> I[/web-modernize-temp:migrate-page/]
+    H --> J[/web-modernize-temp:migrate-component/]
+    H --> K[/web-modernize-temp:migrate-api/]
+    I --> L[/web-modernize-temp:verify/]
     J --> L
     K --> L
     L --> H
@@ -94,7 +94,7 @@ flowchart TD
     style M fill:#9f9,color:#000
 ```
 
-`/web-modernize:status` can be run at any point — it's read-only.
+`/web-modernize-temp:status` can be run at any point — it's read-only.
 
 ---
 
@@ -102,17 +102,17 @@ flowchart TD
 
 | Command | What it does |
 |---|---|
-| `/web-modernize:init` | Drop `migration.md` template into your repo. |
-| `/web-modernize:analyze` | Detect source framework; inventory pages, controllers, data access, auth, risks. |
-| `/web-modernize:plan` | Generate `plan.md` — the phased migration playbook. Plan-mode review before writing. |
-| `/web-modernize:scaffold` | Bootstrap `modernized/web/` and (if API in scope) `modernized/api/` using canonical scaffolders. |
-| `/web-modernize:migrate-auth` | Translate the legacy auth model to the target auth stack. |
-| `/web-modernize:migrate-db` | Map legacy data access to the target ORM; produce entities, repos, parity notes. |
-| `/web-modernize:migrate-page <path>` | Translate one legacy page → idiomatic target component. |
-| `/web-modernize:migrate-component <path>` | Translate a shared partial / user control / tag file / layout fragment. |
-| `/web-modernize:migrate-api <path>` | Translate one legacy controller / handler / servlet → modern handler + DTOs + OpenAPI. |
-| `/web-modernize:verify [unit]` | Parity tests for the most recently migrated unit (or a specific one). |
-| `/web-modernize:status` | Read-only progress dashboard from `plan.md` checkboxes. |
+| `/web-modernize-temp:init` | Drop `migration.md` template into your repo. |
+| `/web-modernize-temp:analyze` | Detect source framework; inventory pages, controllers, data access, auth, risks. |
+| `/web-modernize-temp:plan` | Generate `plan.md` — the phased migration playbook. Plan-mode review before writing. |
+| `/web-modernize-temp:scaffold` | Bootstrap `modernized/web/` and (if API in scope) `modernized/api/` using canonical scaffolders. |
+| `/web-modernize-temp:migrate-auth` | Translate the legacy auth model to the target auth stack. |
+| `/web-modernize-temp:migrate-db` | Map legacy data access to the target ORM; produce entities, repos, parity notes. |
+| `/web-modernize-temp:migrate-page <path>` | Translate one legacy page → idiomatic target component. |
+| `/web-modernize-temp:migrate-component <path>` | Translate a shared partial / user control / tag file / layout fragment. |
+| `/web-modernize-temp:migrate-api <path>` | Translate one legacy controller / handler / servlet → modern handler + DTOs + OpenAPI. |
+| `/web-modernize-temp:verify [unit]` | Parity tests for the most recently migrated unit (or a specific one). |
+| `/web-modernize-temp:status` | Read-only progress dashboard from `plan.md` checkboxes. |
 
 Every command runs a prerequisite check first. If you skip a step, the next command will tell you which one to run.
 
@@ -240,7 +240,7 @@ The `deny` rules are recommended to prevent accidental changes to your legacy co
 ## Customization
 
 - **Override a command:** create `.claude/commands/<name>.md` in your project. Yours wins over the plugin's.
-- **Add team-specific fingerprints:** drop reference files in `.claude/web-modernize/` and reference them from your own override commands.
+- **Add team-specific fingerprints:** drop reference files in `.claude/web-modernize-temp/` and reference them from your own override commands.
 - **Hook lint/test after each migration:** add a `hooks.json` to `.claude/` that runs `npm run lint` on `Write|Edit` matching `modernized/**`.
 - **Custom auth bridging:** edit `modernized/.parity/auth-bridge.md` (generated by `migrate-auth`) to document your team's chosen session-sharing strategy.
 
@@ -250,11 +250,11 @@ The `deny` rules are recommended to prevent accidental changes to your legacy co
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `/web-modernize:*` commands don't appear in autocomplete | Plugin not installed for this session | `/plugin` to verify install; re-run `/plugin install web-modernize@web-modernize` |
+| `/web-modernize-temp:*` commands don't appear in autocomplete | Plugin not installed for this session | `/plugin` to verify install; re-run `/plugin install web-modernize-temp@web-modernize-temp` |
 | `analyze` can't find the source framework | Source root path wrong in `migration.md` §2 | Set the path explicitly; re-run `analyze` |
 | `plan` keeps regenerating from scratch | Running `/plan` instead of `/plan --refresh` | Use `--refresh` to preserve checked rows |
 | `scaffold` failed | Required toolchain (Node, .NET, JDK, Python) not installed | Install per `migration.md` §6; this plugin does not bundle runtimes |
-| `migrate-page` asks about a partial that isn't migrated yet | The page depends on a shared component | Run `/web-modernize:migrate-component <partial>` first |
+| `migrate-page` asks about a partial that isn't migrated yet | The page depends on a shared component | Run `/web-modernize-temp:migrate-component <partial>` first |
 | `verify` fails on a behavior the parity note claims is preserved | Translation drifted from contract | Re-run `migrate-page` with `--force`; the parity note's "Behaviors preserved" list is the contract |
 | `migrate-api` says "no target API" | `migration.md` §3 has Target API framework = `none` | Edit §3 to set a target API, or skip API migration |
 

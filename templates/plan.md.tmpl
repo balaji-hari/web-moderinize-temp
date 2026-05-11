@@ -1,7 +1,7 @@
 # Migration Plan — {{PROJECT_NAME}}
 
-> Generated from `migration.md` by `/web-modernize:plan` on {{DATE}}.
-> Update by re-running `/web-modernize:plan --refresh` after major scope changes.
+> Generated from `migration.md` by `/web-modernize-temp:plan` on {{DATE}}.
+> Update by re-running `/web-modernize-temp:plan --refresh` after major scope changes.
 > Each `migrate-*` command checks off its row when it completes successfully.
 
 ---
@@ -24,7 +24,7 @@
 
 ## Phase 0 — Foundation
 
-<!-- Filled by /web-modernize:scaffold -->
+<!-- Filled by /web-modernize-temp:scaffold -->
 
 - [ ] Scaffold `modernized/web` ({{TARGET_UI}})
 - [ ] Scaffold `modernized/api` ({{TARGET_API}})  <!-- skip row entirely if no target API -->
@@ -36,8 +36,8 @@
 
 ## Phase 1 — Cross-cutting
 
-- [ ] Database access layer migrated (`/web-modernize:migrate-db`)
-- [ ] Authentication migrated (`/web-modernize:migrate-auth`)
+- [ ] Database access layer migrated (`/web-modernize-temp:migrate-db`)
+- [ ] Authentication migrated (`/web-modernize-temp:migrate-auth`)
 - [ ] Shared layout / theme / design tokens
 - [ ] Error handling, logging, and observability baseline
 - [ ] Configuration loader (env vars, secrets)
@@ -109,7 +109,7 @@
 
 - **Phase 0 done when:** `modernized/` builds, runs, and serves a "hello world" route.
 - **Phase 1 done when:** auth round-trip works against target stack, DB read-test passes.
-- **Phase 2 done when:** every page in this phase passes `/web-modernize:verify`.
+- **Phase 2 done when:** every page in this phase passes `/web-modernize-temp:verify`.
 - **Phase 3 done when:** layout renders correctly across migrated pages.
 - **Phase 4 done when:** every page passes parity test AND meets performance budget.
 - **Phase 5 done when:** every endpoint's contract test passes AND OpenAPI spec exists.
