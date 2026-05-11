@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "name": "web-modernize",
+  "owner": {
+    "name": "Cognizant"
+  },
+  "plugins": [
+    {
+      "name": "web-modernize",
+      "description": "Migrate legacy web apps to modern frontends and APIs, page by page",
+      "source": {
+        "source": "github",
+        "repo": "balaji-hari/web-moderinize-temp"
+      }
+    }
+  ]
+}

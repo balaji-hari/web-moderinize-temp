@@ -1,0 +1,147 @@
+# Migration Configuration
+
+<!--
+  This is the SINGLE source of truth for your modernization.
+  Edit this file before running /web-modernize:analyze.
+  Every command in the plugin reads this file. The richer your answers,
+  the better the generated plan and translations will be.
+
+  Tips:
+  - Leave a field as "auto-detect" if you want Claude to figure it out during /analyze.
+  - Use "none" for things that don't apply (e.g., target API framework if you're keeping the existing API).
+  - Free-text fields (like §2 framework) accept ANY legacy framework name — the plugin is framework-agnostic.
+-->
+
+## 1. Project overview
+
+<!-- 2-4 sentences. Who uses this app? What does it do? Why modernize now? -->
+
+**Name:**
+**Brief description:**
+**Primary users:**
+**Why modernize now:**
+
+---
+
+## 2. Source (legacy) stack
+
+<!--
+  Describe what you're migrating FROM. Free text — any legacy web framework works.
+  Examples: "ASP.NET WebForms 4.8", "JSP + Struts 2", "Spring MVC 4 (XML config)",
+  "Classic ASP with VBScript", "CodeIgniter 3", "Rails 4", "Django 1.x", "ColdFusion 11".
+-->
+
+**Framework:** <!-- e.g. ASP.NET WebForms 4.8 / JSP+Struts 2 / Spring MVC 4 / auto-detect -->
+**Language & runtime version:** <!-- e.g. C# 6 on .NET 4.8 / Java 8 on Tomcat 9 -->
+**Build / package tool:** <!-- MSBuild / Maven / Gradle / Ant / npm / Composer -->
+**Server / host:** <!-- IIS / Tomcat / JBoss / Apache / WebSphere -->
+**Source code root (relative to repo root):** `./`
+**Lines of code (approx):**
+**Last major refactor:**
+
+---
+
+## 3. Target stack
+
+<!-- Describe what you're migrating TO. Mark "none" if a tier is unchanged. -->
+
+### Frontend
+**Target UI framework:** <!-- React / Angular / Vue / Svelte -->
+**UI meta-framework (if any):** <!-- Next.js / Remix / Nuxt / Vite SPA / Angular CLI / SvelteKit -->
+**Component library:** <!-- MUI / shadcn/ui / Ant Design / PrimeNG / Vuetify / none -->
+**State management:** <!-- Redux Toolkit / Zustand / NgRx / Pinia / context only -->
+**Styling:** <!-- Tailwind / CSS Modules / styled-components / SCSS -->
+**Routing:** <!-- React Router / TanStack Router / Angular Router / Vue Router -->
+
+### Backend / API
+**Target API framework:** <!-- Node+Express / NestJS / .NET 8 Web API / Spring Boot 3 / FastAPI / none -->
+**API style:** <!-- REST / GraphQL / tRPC / gRPC -->
+**Language for target API:** <!-- TypeScript / C# / Java / Kotlin / Python -->
+
+<!--
+  If "Target API framework" is "none", the plugin will skip API migration commands.
+  Set this when you only want a frontend rewrite against an existing API.
+-->
+
+---
+
+## 4. Database & data access
+
+**Current database engine:** <!-- SQL Server / Oracle / MySQL / PostgreSQL / DB2 -->
+**Keep same DB engine?** <!-- yes / migrating to: PostgreSQL -->
+**Current data access pattern:** <!-- ADO.NET DataSets / EF6 / JDBC raw / Hibernate / iBATIS / Active Record / raw SQL -->
+**Target ORM / data layer:** <!-- EF Core / Prisma / TypeORM / Drizzle / Spring Data JPA / SQLAlchemy / raw SQL -->
+**Stored procedures heavily used?** <!-- yes / no — affects whether business logic lives in DB -->
+**Schema changes allowed?** <!-- yes / no / minor (rename/add only) -->
+
+---
+
+## 5. Authentication & authorization
+
+**Current model:** <!-- Forms auth / Windows auth / J2EE container / Spring Security / custom session / SAML / OAuth -->
+**Target model:** <!-- NextAuth.js / Auth.js / ASP.NET Core Identity / Spring Security 6 / FastAPI Users / Auth0 / Entra ID / Okta -->
+**Roles / permissions complexity:** <!-- flat roles / hierarchical / per-resource ACL -->
+**SSO required?** <!-- yes (provider: Entra ID) / no -->
+**MFA required?** <!-- yes / no -->
+
+---
+
+## 6. Build, test, deploy
+
+**Target build tool:** <!-- Vite / Webpack / Turbopack / dotnet CLI / Maven / Gradle / Poetry -->
+**Target package manager:** <!-- npm / pnpm / yarn / NuGet / Maven / pip -->
+**Target unit test framework:** <!-- Vitest / Jest / xUnit / JUnit 5 / pytest -->
+**Target e2e test framework:** <!-- Playwright / Cypress / WebDriverIO / none -->
+**Target deployment:** <!-- Azure App Service / AWS ECS / Kubernetes / on-prem IIS / Vercel -->
+**CI/CD platform:** <!-- GitHub Actions / Azure DevOps / Jenkins / GitLab CI -->
+
+---
+
+## 7. Other tools & integrations
+
+**Logging / observability:** <!-- e.g. Serilog → OpenTelemetry, log4j → Pino -->
+**Background jobs / schedulers:** <!-- e.g. Quartz, Hangfire, cron -->
+**Email / SMS / messaging:** <!-- e.g. SendGrid, Twilio, MSMQ -->
+**File storage:** <!-- local disk / Azure Blob / S3 -->
+**External APIs the app depends on:**
+**Caching:** <!-- Redis / Memcached / in-memory / none -->
+
+---
+
+## 8. Migration strategy
+
+**Approach:** <!-- strangler-fig (recommended, page-by-page in production) / big-bang cutover / dual-run parallel -->
+**Target output location:** `./modernized/` <!-- default sibling directory; change if needed -->
+**Cutover horizon:** <!-- weeks / months / open-ended -->
+**Routing during transition:** <!-- reverse proxy splits routes / iframe embed / subdomain split -->
+
+---
+
+## 9. Constraints & non-goals
+
+<!--
+  Anything Claude must NOT do. Compliance constraints, frozen URLs, must-keep behaviors.
+  This section is read by every migrate-* command before it makes changes.
+-->
+
+- **Preserve all existing URLs:** <!-- yes / no / only public-facing -->
+- **Cannot change DB schema:** <!-- yes / no -->
+- **Must-keep features:**
+- **Cannot remove:**
+- **Accessibility level required:** <!-- WCAG 2.1 AA / AAA / not enforced -->
+- **Browser support:** <!-- modern evergreen / IE11 / specific versions -->
+- **Performance budget:**
+- **Compliance / regulatory:** <!-- HIPAA, PCI-DSS, SOX, etc. -->
+
+---
+
+## 10. Notes & open questions
+
+<!--
+  Anything the team is still debating. /web-modernize:plan will surface these
+  as items needing decisions before the relevant phase can start.
+-->
+
+-
+-
+-

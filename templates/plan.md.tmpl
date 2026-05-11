@@ -1,0 +1,124 @@
+# Migration Plan — {{PROJECT_NAME}}
+
+> Generated from `migration.md` by `/web-modernize:plan` on {{DATE}}.
+> Update by re-running `/web-modernize:plan --refresh` after major scope changes.
+> Each `migrate-*` command checks off its row when it completes successfully.
+
+---
+
+## Source → target summary
+
+| Tier | From | To |
+|---|---|---|
+| UI | {{SOURCE_UI}} | {{TARGET_UI}} |
+| API | {{SOURCE_API}} | {{TARGET_API}} |
+| Data access | {{SOURCE_DATA}} | {{TARGET_DATA}} |
+| Auth | {{SOURCE_AUTH}} | {{TARGET_AUTH}} |
+| Build | {{SOURCE_BUILD}} | {{TARGET_BUILD}} |
+
+**Strategy:** {{STRATEGY}}
+**Output location:** {{OUTPUT_LOCATION}}
+**Cutover horizon:** {{HORIZON}}
+
+---
+
+## Phase 0 — Foundation
+
+<!-- Filled by /web-modernize:scaffold -->
+
+- [ ] Scaffold `modernized/web` ({{TARGET_UI}})
+- [ ] Scaffold `modernized/api` ({{TARGET_API}})  <!-- skip row entirely if no target API -->
+- [ ] Wire up dev reverse proxy (legacy + modern co-running)
+- [ ] CI pipeline green (lint + unit tests on empty project)
+- [ ] Lint, format, and editor config aligned with team standards
+
+---
+
+## Phase 1 — Cross-cutting
+
+- [ ] Database access layer migrated (`/web-modernize:migrate-db`)
+- [ ] Authentication migrated (`/web-modernize:migrate-auth`)
+- [ ] Shared layout / theme / design tokens
+- [ ] Error handling, logging, and observability baseline
+- [ ] Configuration loader (env vars, secrets)
+
+---
+
+## Phase 2 — Low-risk leaf pages
+
+<!--
+  Sorted by complexity ascending. Migrate these first to build muscle and
+  validate the toolchain. Each row format:
+    - [ ] <legacy-path>  →  <target-path>   ·  complexity: N   ·  deps: <comma list or "none">
+-->
+
+- [ ] {{LEAF_PAGE_1}}  ·  complexity: 1  ·  deps: none
+- [ ] {{LEAF_PAGE_2}}  ·  complexity: 2  ·  deps: none
+
+---
+
+## Phase 3 — Master pages / shared components
+
+- [ ] {{MASTER_1}}  →  {{LAYOUT_1}}
+- [ ] {{SHARED_COMPONENT_1}}  →  {{TARGET_COMPONENT_1}}
+
+---
+
+## Phase 4 — Core business pages
+
+<!-- Highest-risk pages. Annotate ⚠ for known hazards (ViewState-heavy, complex wizards, etc.). -->
+
+- [ ] {{CORE_PAGE_1}}  ·  complexity: 7  ·  deps: {{DEPS_1}}
+- [ ] {{CORE_PAGE_2}}  ·  complexity: 9  ·  ⚠ {{RISK_NOTE_2}}
+
+---
+
+## Phase 5 — API endpoints
+
+<!--
+  Skip this entire phase if migration.md §3 Target API framework is "none".
+  Otherwise list each legacy controller / handler / servlet.
+-->
+
+- [ ] {{LEGACY_CONTROLLER_1}}  →  {{TARGET_HANDLER_1}}
+- [ ] {{LEGACY_CONTROLLER_2}}  →  {{TARGET_HANDLER_2}}
+
+---
+
+## Phase 6 — Cutover & cleanup
+
+- [ ] Redirect legacy URLs to modernized routes
+- [ ] Decommission legacy login surface
+- [ ] Remove `legacy/` from production build
+- [ ] Final security review
+- [ ] Final accessibility audit
+- [ ] Update operational runbooks
+
+---
+
+## Risk register
+
+| ID | Risk | Mitigation | Owner |
+|----|------|-----------|-------|
+| R1 | {{RISK_1}} | {{MITIGATION_1}} | {{OWNER_1}} |
+| R2 | {{RISK_2}} | {{MITIGATION_2}} | {{OWNER_2}} |
+
+---
+
+## Verification gates
+
+- **Phase 0 done when:** `modernized/` builds, runs, and serves a "hello world" route.
+- **Phase 1 done when:** auth round-trip works against target stack, DB read-test passes.
+- **Phase 2 done when:** every page in this phase passes `/web-modernize:verify`.
+- **Phase 3 done when:** layout renders correctly across migrated pages.
+- **Phase 4 done when:** every page passes parity test AND meets performance budget.
+- **Phase 5 done when:** every endpoint's contract test passes AND OpenAPI spec exists.
+- **Phase 6 done when:** all rows checked, security and accessibility audits clean.
+
+---
+
+## Decision log
+
+<!-- Append entries here as scope clarifications happen. Date in YYYY-MM-DD. -->
+
+- {{DATE}}: Initial plan generated from migration.md.
